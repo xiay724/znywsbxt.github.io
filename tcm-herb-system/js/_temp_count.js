@@ -1,0 +1,10 @@
+const fs = require('fs');
+const content = fs.readFileSync('d:/代码/tcm-herb-system/js/data.js', 'utf8');
+const cats = content.match(/category: "([^"]+)"/g).map(m => m.match(/"([^"]+)"/)[1]);
+const count = {};
+cats.forEach(c => { count[c] = (count[c] || 0) + 1; });
+const sorted = Object.entries(count).sort((a, b) => b[1] - a[1]);
+const lines = sorted.map(([c, n]) => n + ' | ' + c);
+lines.push('TOTAL: ' + cats.length);
+fs.writeFileSync('d:/代码/tcm-herb-system/js/_count_result.txt', lines.join('\n'), 'utf8');
+console.log('Done');
